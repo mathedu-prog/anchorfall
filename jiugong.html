@@ -317,10 +317,14 @@ var IC=(function(){
     diamond:[1,'<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z" />'],
     diamondO:[0,'<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z" />']
   };
-  function ic(n,cls){var d=D[n];return '<svg class="ic'+(cls?' '+cls:'')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="'+(d[0]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d[1]+'</svg>'}
+  function ic(n,cls){var d=D[n];
+    if(n==="star"){var sp=d[1].replace(/^<path d="/,"").replace(/"\s*\/?>.*$/,"");
+      return '<svg class="ic'+(cls?' '+cls:'')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="'+sp+'" fill="url(#jgSG)" stroke="url(#jgSE)" stroke-width="1.1" stroke-opacity=".85"/><path d="'+sp+'" fill="url(#jgSH)" transform="translate(12 12) scale(.9) translate(-12 -12)"/></svg>'}
+    return '<svg class="ic'+(cls?' '+cls:'')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="'+(d[0]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d[1]+'</svg>'}
   ic.names=Object.keys(D);
   return ic;
 })();
+document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="jgSG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46e"/><stop offset=".48" stop-color="#ffbd1c"/><stop offset="1" stop-color="#f08f0a"/></linearGradient><linearGradient id="jgSE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b13a"/><stop offset="1" stop-color="#d9760f"/></linearGradient><radialGradient id="jgSH" cx=".36" cy=".24" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
 document.querySelectorAll("[data-ic]").forEach(function(e){e.innerHTML=IC(e.dataset.ic)});
 (function(){
 var START="2026-11-01";
