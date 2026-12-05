@@ -182,8 +182,9 @@
   .ce-glow { position: absolute; border-radius: 50%; opacity: 0; pointer-events: none; }
   #ceFx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
   .ce-conf { position: absolute; top: -14px; width: 8px; height: 12px; opacity: 0; }
-  .ce-boat { position: absolute; left: 0; top: 7%; max-width: none; }
-  .ce-boat svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 8px rgba(190,255,245,.5)); }
+  .ce-sub { position: absolute; left: 0; top: 60%; max-width: none; }
+  .ce-sub > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 10px rgba(255,235,120,.55)); }
+  .ce-ping { position: absolute; left: -2%; top: 58%; width: 26%; aspect-ratio: 1; margin: -13% 0 0 -13%; border: 2px solid rgba(190,255,245,.85); border-radius: 50%; opacity: 0; pointer-events: none; }
   #ceHint { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,.8); text-shadow: 0 1px 4px rgba(0,20,40,.9); margin: 4px 0; opacity: 0; transition: opacity .5s; min-height: 18px; z-index: 3; position: relative; }
   #ceHint.in { opacity: 1; }
   #ceCard { background: #fff; color: #10243e; border-radius: 14px; padding: 12px 20px; text-align: center; width: min(92vw, 380px); min-height: 138px;
@@ -2600,6 +2601,22 @@ function ceRun(o) {
   }
 }
 
+function ceSubSVG() {
+  return '<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<defs><linearGradient id="ceSubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd324"/><stop offset="1" stop-color="#e59a06"/></linearGradient></defs>'
+    + '<g stroke="#a86f00" stroke-width="2.4" stroke-linejoin="round">'
+    + '<path d="M186 50 L214 30 L214 70 Z" fill="#f0b312"/>'                       /* 尾鰭 */
+    + '<rect x="96" y="14" width="40" height="28" rx="9" fill="url(#ceSubG)"/>'    /* 指揮塔 */
+    + '<path d="M118 14 V4 H98" fill="none" stroke-width="3.4" stroke-linecap="round"/>' /* 潛望鏡 */
+    + '<ellipse cx="102" cy="58" rx="94" ry="32" fill="url(#ceSubG)"/>'            /* 艇身 */
+    + '</g>'
+    + '<ellipse cx="86" cy="45" rx="48" ry="7" fill="#fff" opacity=".42"/>'
+    + '<g fill="#bfeaff" stroke="#a86f00" stroke-width="2.4"><circle cx="64" cy="60" r="10"/><circle cx="102" cy="60" r="10"/><circle cx="140" cy="60" r="10"/></g>'
+    + '<g fill="#fff" opacity=".7"><circle cx="61" cy="57" r="3"/><circle cx="99" cy="57" r="3"/><circle cx="137" cy="57" r="3"/></g>'
+    + '<g stroke="#a86f00" stroke-width="2.4" stroke-linecap="round"><path d="M190 58 h12"/><path d="M204 44 v28" /></g>'  /* 螺旋槳 */
+    + '</svg>';
+}
+
 function ceConfettiBoat(confettiOnly) {
   const fx = $('ceFx'), cl = ['#f6c343', '#e8912d', '#2b78c9', '#e65a5a', '#3cb371'];
   for (let i = 0; i < 46; i++) {
@@ -2609,12 +2626,16 @@ function ceConfettiBoat(confettiOnly) {
     CE.anims.push(a);
   }
   if (confettiOnly) return;
-  /* 一艘木船從水面經過（從水底看到它的船底） */
-  const b = document.createElement('div'); b.className = 'ce-boat'; b.innerHTML = ceHullSVG(2, 4242);
-  b.style.width = Math.max(90, Math.min(150, innerWidth * 0.26)) + 'px';
+  /* 一艘黃色潛艇從畫面中下方由右向左經過，艇首不斷發出聲納波 */
+  const b = document.createElement('div'); b.className = 'ce-sub'; b.innerHTML = ceSubSVG();
+  b.style.width = Math.max(110, Math.min(190, innerWidth * 0.34)) + 'px';
+  for (let i = 0; i < 3; i++) {
+    const r = document.createElement('i'); r.className = 'ce-ping'; b.appendChild(r);
+    CE.anims.push(r.animate([{ transform: 'scale(.25)', opacity: 0.9 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 1500, delay: i * 500, iterations: Infinity, easing: 'ease-out' }));
+  }
   fx.appendChild(b); CE.fx.push(b);
   const w = innerWidth, bw = parseFloat(b.style.width);
-  CE.anims.push(b.animate([{ transform: 'translate(' + (w + 10) + 'px,0)' }, { transform: 'translate(' + (w * 0.7) + 'px,-8px)', offset: 0.25 }, { transform: 'translate(' + (w * 0.4) + 'px,4px)', offset: 0.5 }, { transform: 'translate(' + (w * 0.15) + 'px,-6px)', offset: 0.75 }, { transform: 'translate(' + (-bw - 10) + 'px,0)' }], { duration: 5200, easing: 'linear', fill: 'forwards' }));
+  CE.anims.push(b.animate([{ transform: 'translate(' + (w + 10) + 'px,0)' }, { transform: 'translate(' + (w * 0.7) + 'px,-6px)', offset: 0.25 }, { transform: 'translate(' + (w * 0.4) + 'px,5px)', offset: 0.5 }, { transform: 'translate(' + (w * 0.15) + 'px,-4px)', offset: 0.75 }, { transform: 'translate(' + (-bw - 10) + 'px,0)' }], { duration: 5600, easing: 'linear', fill: 'forwards' }));
 }
 
 /* 手動旋轉：在棋盤區按住拖曳（左右＝轉動，上下＝改變俯角） */
