@@ -2536,8 +2536,8 @@ function ceRun(o) {
     $('ceCard').classList.add('in'); $('ceHint').classList.add('in');
     if (!quick) {
       Snd.fanfare(kind);
-      if (gold) ceConfettiBoat();
-      else if (o.confetti) ceConfettiBoat(true);
+      if (gold || o.confetti) ceConfettiBoat();      /* 準時過關或剛解鎖：彩紙＋潛艇 */
+      else ceConfettiBoat(false, true);              /* 補題、自由練習：只有潛艇 */
     }
     Snd.stopWaves();
   };
@@ -2617,9 +2617,9 @@ function ceSubSVG() {
     + '</svg>';
 }
 
-function ceConfettiBoat(confettiOnly) {
+function ceConfettiBoat(confettiOnly, subOnly) {
   const fx = $('ceFx'), cl = ['#f6c343', '#e8912d', '#2b78c9', '#e65a5a', '#3cb371'];
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < (subOnly ? 0 : 46); i++) {
     const e = document.createElement('i'); e.className = 'ce-conf'; e.style.background = cl[i % 5]; e.style.left = (Math.random() * 100) + '%';
     fx.appendChild(e); CE.fx.push(e);
     const a = e.animate([{ opacity: 1, transform: 'translateY(0) rotate(0)' }, { opacity: 1, transform: 'translate(' + ((Math.random() - 0.5) * 80) + 'px,' + (innerHeight * 0.8) + 'px) rotate(' + (Math.random() * 720) + 'deg)', offset: 0.9 }, { opacity: 0, transform: 'translate(' + ((Math.random() - 0.5) * 100) + 'px,' + (innerHeight * 0.9) + 'px) rotate(' + (Math.random() * 720) + 'deg)' }], { duration: 2600 + Math.random() * 1800, delay: Math.random() * 700, easing: 'ease-in', fill: 'forwards' });
