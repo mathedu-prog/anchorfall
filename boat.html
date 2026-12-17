@@ -1303,6 +1303,17 @@ function ship(r, c) {
   return r >= 0 && c >= 0 && r < n && c < n && state[r][c] === 2;
 }
 
+/* 預填的船頭／船身，所需要的相鄰船格還沒填上 → true（表示這艘船還沒完整） */
+function openHint(r, c) {
+  const t = gt[r][c];
+  if (t === 'up') return !ship(r + 1, c);
+  if (t === 'down') return !ship(r - 1, c);
+  if (t === 'left') return !ship(r, c + 1);
+  if (t === 'right') return !ship(r, c - 1);
+  if (t === 'mid') return !((ship(r - 1, c) && ship(r + 1, c)) || (ship(r, c - 1) && ship(r, c + 1)));
+  return false;
+}
+
 /* ============ 規則檢查（玩家填的盤面） ============ */
 function analyze() {
   const n = puzzle.size;
@@ -1347,6 +1358,8 @@ function analyze() {
         comp.forEach(p => bad.add(key(p[0], p[1])));   // L 形、T 形等
       } else if (comp.length > maxLen) {
         comp.forEach(p => bad.add(key(p[0], p[1])));   // 比最大的船還長
+      } else if (comp.some(p => openHint(p[0], p[1]))) {
+        // 含有「還沒接完」的預填船頭／船身：這艘船一定比現在長，先不算進船隊（避免把半截船當成 1 格船）
       } else {
         lens[comp.length] = (lens[comp.length] || 0) + 1;
       }
