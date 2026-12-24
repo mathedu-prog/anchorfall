@@ -40,6 +40,7 @@ button{color:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.anc{letter-spacing:.5em;font-size:11px;font-weight:500;color:var(--accent);margin:3px 0 2px}
 h1{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,7vw,38px);line-height:1.1;margin:0;letter-spacing:.06em}
 .sub{color:var(--muted);font-size:12px;letter-spacing:.1em;margin-top:2px}
 .ibtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:13px;min-height:36px}
@@ -108,26 +109,60 @@ label.l{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 #intro .hr{right:0;transform:scaleX(-1)}
 #intro .hr.open{transform:scaleX(-1) translateX(105%)}
 #intro .hl.open{transform:translateX(-105%)}
-#intro .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:24px;text-align:center}
+#intro{--bg:#0e1a2b;--ink:#e8f0fb;--muted:#93a8c4;--line:#26405f;--accent:#8fb0e8;--sea:#6ec3e0;--surface:rgba(22,38,61,.82)}
+#intro .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .5s;padding:16px;text-align:center}
 #intro.out .stage{opacity:0}
-#intro .gridsvg{width:min(54vw,210px);height:auto;overflow:visible}
+#intro .ibg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#intro .ibg>svg{position:absolute;inset:0;width:100%;height:100%}
+#intro .co{position:absolute;font:11px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#6a86a8;opacity:.5}
+#intro.go .co.fl{animation:ifl 1.3s steps(2,end) 2s 2}
+@keyframes ifl{50%{opacity:.08;transform:translate(7px,-3px) rotate(-3deg)}}
+#intro .fog{position:absolute;opacity:0;border-radius:50%}
+#intro .fog1{left:0;top:6%;width:78%;height:62%;background:radial-gradient(60% 60% at 35% 50%,rgba(176,192,208,.34),rgba(140,160,182,.18) 55%,rgba(140,160,182,0) 78%)}
+#intro .fog2{left:0;top:38%;width:62%;height:48%;background:radial-gradient(60% 60% at 40% 50%,rgba(160,178,198,.28),rgba(160,178,198,0) 75%)}
+#intro.go .fog{animation:ifog 5.2s ease-in-out forwards}
+#intro.go .fog2{animation-delay:.25s}
+@keyframes ifog{0%{opacity:0;transform:translateX(-55%)}30%,55%{opacity:.9;transform:none}100%{opacity:0;transform:translateX(-70%)}}
+#intro .embz{position:relative;width:min(84vw,290px);height:min(52vw,196px);display:flex;justify-content:center;align-items:center;opacity:0}
+#intro.go .embz{animation:iup .6s ease forwards .4s}
+#intro .ring{position:absolute;inset:-14% 0;display:flex;justify-content:center;pointer-events:none}
+#intro .ring svg{height:100%;width:auto;animation:ispin 70s linear infinite}
+@keyframes ispin{to{transform:rotate(360deg)}}
+#intro .gridsvg{height:74%;width:auto;overflow:visible;position:relative}
 #intro .gl{stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;stroke-dasharray:var(--len,220);stroke-dashoffset:var(--len,220);opacity:.8}
-#intro.go .gl{animation:idraw .7s ease-out forwards;animation-delay:var(--dl,0s)}
+#intro.draw .gl{animation:idraw .7s ease-out forwards;animation-delay:var(--dl,0s)}
 @keyframes idraw{to{stroke-dashoffset:0}}
 #intro .cellf{fill:var(--sea);opacity:0}
-#intro.go .cellf{animation:icell .5s ease forwards;animation-delay:var(--dl,.7s)}
+#intro.draw .cellf{animation:icell .5s ease forwards;animation-delay:var(--dl,.7s)}
 @keyframes icell{to{opacity:.22}}
 #intro .cellm{fill:var(--muted);opacity:0}
-#intro.go .cellm{animation:icellm .6s ease forwards;animation-delay:1s}
+#intro.draw .cellm{animation:icellm .6s ease forwards;animation-delay:1s}
 @keyframes icellm{to{opacity:.4}}
-#intro h2{color:var(--ink);font-family:var(--font-display);font-weight:900;font-size:clamp(34px,10vw,52px);letter-spacing:.14em;margin:0;opacity:0;transform:translateY(8px)}
-#intro.go h2{animation:iup .7s ease forwards;animation-delay:.6s}
-#intro .iday{color:var(--muted);letter-spacing:.2em;font-size:13px;opacity:0}
-#intro.go .iday{animation:iup .6s ease forwards;animation-delay:.95s}
-#intro .say{display:flex;align-items:center;gap:10px;max-width:320px;text-align:left;font-size:14px;line-height:1.55;opacity:0}
-#intro .say img{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);flex:none}
-#intro.go .say{animation:iup .6s ease forwards;animation-delay:var(--sd,1.5s)}
+#intro .ilamps{position:absolute;left:0;top:4%;bottom:4%;display:flex;flex-direction:column;justify-content:space-between}
+#intro .ilamp{writing-mode:vertical-rl;font-size:11px;line-height:1.5;letter-spacing:.3em;padding:8px 3px;border:1px solid var(--line);border-radius:999px;background:rgba(20,38,61,.78);color:var(--muted)}
+#intro.go .ilamp{animation:ilamp .5s ease forwards;animation-delay:var(--ld)}
+@keyframes ilamp{to{border-color:rgba(255,217,138,.8);background:rgba(255,217,138,.14);color:#ffd98a;box-shadow:0 0 12px rgba(255,217,138,.35)}}
+#intro .rip{position:absolute;left:50%;top:50%;height:80%;aspect-ratio:1;border:1px solid rgba(159,211,255,.55);border-radius:50%;opacity:0;pointer-events:none}
+#intro.go .rip{animation:irip 1.3s ease-out forwards;animation-delay:var(--ld)}
+@keyframes irip{0%{opacity:.75;transform:translate(-50%,-50%) scale(.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
+#intro .capbox{position:relative;height:2.7em;width:min(88vw,340px);font-size:clamp(16px,4.4vw,19px);letter-spacing:.06em}
+#intro .cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;line-height:1.5;font-family:var(--font-display)}
+#intro.go .cap{animation:icap var(--cd) ease forwards;animation-delay:var(--cs)}
+@keyframes icap{0%{opacity:0;transform:translateY(6px)}15%,82%{opacity:1;transform:none}100%{opacity:0}}
+#intro .fin{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(8px)}
+#intro.go .fin{animation:iup .7s ease forwards 5.5s}
+#intro h2{color:var(--ink);font-family:var(--font-display);font-weight:900;font-size:clamp(34px,10vw,50px);letter-spacing:.3em;text-indent:.3em;margin:0;line-height:1.15}
+#intro .ianc{letter-spacing:.6em;text-indent:.6em;font-size:12px;font-weight:500;color:var(--accent);margin:-2px 0 2px}
+#intro .iday{color:var(--muted);letter-spacing:.16em;font-size:13px}
+#intro .say{display:flex;align-items:center;gap:10px;max-width:320px;text-align:left;font-size:14px;line-height:1.55;margin-top:2px}
+#intro .say img{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);flex:none}
+#intro .ienter{margin-top:8px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(159,211,255,.55);background:rgba(159,211,255,.12);color:#cfe8ff;font-size:16px;letter-spacing:.24em;text-indent:.24em;cursor:pointer}
+#intro .iprog{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(147,197,253,.12)}
+#intro .iprog i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#intro.go .iprog i{animation:iprg 6.2s linear forwards}
+@keyframes iprg{to{transform:scaleX(1)}}
 @keyframes iup{to{opacity:1;transform:none}}
+@media (max-height:620px){#intro .embz{height:148px}#intro .capbox{height:2.4em}}
 #intro .skip,#intro .snd{position:absolute;top:max(12px,env(safe-area-inset-top,0px));background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:999px;font-size:12px;padding:6px 12px;min-height:32px}
 #intro .skip{right:max(12px,env(safe-area-inset-right,0px))}
 #intro .snd{left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:4px}
@@ -143,9 +178,11 @@ label.l{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .opt button{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:13px}
 @media (prefers-reduced-motion:reduce){
   #intro .half{transition:none}
-  #intro.go .gl,#intro.go .cellf,#intro.go .cellm{animation-duration:.01s;animation-delay:0s}
-  #intro .gl{stroke-dashoffset:0}
-  #intro.go h2,#intro.go .iday,#intro.go .say{animation-duration:.4s;animation-delay:0s;transform:none}
+  #intro .cap,#intro .fog,#intro .rip{display:none}
+  #intro .embz,#intro .fin{opacity:1;transform:none;animation:none!important}
+  #intro .ilamp{border-color:rgba(255,217,138,.8);color:#ffd98a;animation:none!important}
+  #intro .gl{stroke-dashoffset:0}#intro .cellf{opacity:.22}#intro .ring svg{animation:none}
+}
 }
 /* ---- 四季 ---- */
 html[data-season=spring]{--sbg:#f6e1e8;--sc:#c4688a}
@@ -180,6 +217,7 @@ html[data-season=spring] .sc-spring,html[data-season=summer] .sc-summer,html[dat
   <header>
     <div>
       <h1>錨界</h1>
+      <div class="anc">ANCHORFALL</div>
       <div class="sub">每日入口 · 校準員，今天也請到站</div>
     </div>
   </header>
@@ -209,7 +247,8 @@ html[data-season=spring] .sc-spring,html[data-season=summer] .sc-summer,html[dat
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <label class="opt"><input type="checkbox" id="introOn"> 每天第一次打開時播放開場動畫<button type="button" id="introReplay">重播一次</button></label>
     <a class="inst" id="instLink" href="./install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v6M9.5 11.8 12 14.3l2.5-2.5"/></svg>安裝到手機</a>
-    <details class="how"><summary>怎麼點亮？</summary><p class="note">遊戲完成當天的題目後，按完成畫面上的「回入口」，這裡就會自動點亮。紀錄只存在這個瀏覽器，也可以手動勾選或取消。</p></details>
+    <details class="how"><summary>怎麼點亮？</summary><p class="note"><b>海測・發現小船</b>：在灰潮的霧裡找出小船停泊的位置，把那一點釘回海圖上。<br><b>天測・發現大樓</b>：對照天際線的輪廓，量出被灰潮抹淡的大樓高度。<br><b>地測・定位數獨</b>：用九宮格逐格推理，每個數字都是一個座標。</p><p class="note">遊戲完成當天的題目後，按完成畫面上的「回入口」，這裡就會自動點亮。紀錄只存在這個瀏覽器，也可以手動勾選或取消。</p></details>
+    <p class="note" style="text-align:center;margin-top:14px">三盞燈都亮，今天才算校準完成。</p>
   </section>
 </div>
 
@@ -219,14 +258,35 @@ html[data-season=spring] .sc-spring,html[data-season=summer] .sc-summer,html[dat
 <button class="bgmbtn" id="bgmbtn" type="button" aria-pressed="false" aria-label="背景音樂" hidden></button>
 <div id="intro" role="dialog" aria-label="開場" hidden>
   <div class="half hl"></div><div class="half hr"></div>
+  <div class="ibg" aria-hidden="true">
+    <svg><defs><pattern id="isg" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0 L0 0 0 52" fill="none" stroke="rgba(147,197,253,.13)"/></pattern></defs><rect width="100%" height="100%" fill="url(#isg)"/><g fill="none" stroke="rgba(147,197,253,.10)"><ellipse cx="50%" cy="42%" rx="88" ry="58"/><ellipse cx="50%" cy="42%" rx="150" ry="98"/><ellipse cx="50%" cy="42%" rx="219" ry="144"/><ellipse cx="50%" cy="42%" rx="294" ry="192"/></g><line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(147,197,253,.08)"/><line x1="0" y1="42%" x2="100%" y2="42%" stroke="rgba(147,197,253,.08)"/></svg>
+    <span class="co fl" style="left:6%;top:12%">A-03</span><span class="co" style="left:78%;top:9%">B-07</span><span class="co fl" style="left:12%;top:64%">C-12</span><span class="co" style="left:84%;top:58%">D-05</span><span class="co" style="left:66%;top:84%">E-09</span><span class="co" style="left:26%;top:88%">F-01</span>
+    <div class="fog fog1"></div><div class="fog fog2"></div>
+  </div>
   <div class="stage">
-    <svg class="gridsvg" viewBox="0 0 120 120" aria-hidden="true" id="igrid"></svg>
-    <h2>錨界</h2>
-    <div class="iday" id="iday"></div>
-    <div class="say" id="isay" hidden><img id="isayimg" alt=""><span id="isaytxt"></span></div>
+    <div class="embz">
+      <div class="ring"><svg viewBox="0 0 200 200" id="iring" aria-hidden="true"></svg></div>
+      <svg class="gridsvg" viewBox="0 0 120 120" aria-hidden="true" id="igrid"></svg>
+      <div class="ilamps" aria-hidden="true"><span class="ilamp" style="--ld:3.9s">海測</span><span class="ilamp" style="--ld:4.4s">天測</span><span class="ilamp" style="--ld:4.9s">地測</span></div>
+      <i class="rip" style="--ld:3.9s"></i><i class="rip" style="--ld:4.4s"></i><i class="rip" style="--ld:4.9s"></i>
+    </div>
+    <div class="capbox" aria-live="polite">
+      <span class="cap" style="--cs:.2s;--cd:1.8s">灰潮正在吞掉地圖。</span>
+      <span class="cap" style="--cs:1.9s;--cd:1.5s">位置，又偏了？</span>
+      <span class="cap" style="--cs:3.2s;--cd:1.4s">找到了。偏差在這裡。</span>
+      <span class="cap" style="--cs:4.4s;--cd:1.3s">今天，校準三處。</span>
+    </div>
+    <div class="fin">
+      <h2>錨界</h2>
+      <div class="ianc">ANCHORFALL</div>
+      <div class="iday" id="iday"></div>
+      <div class="say" id="isay" hidden><img id="isayimg" alt=""><span id="isaytxt"></span></div>
+      <button class="ienter" id="ienter" type="button">進入測繪院</button>
+    </div>
   </div>
   <button class="snd" id="isnd" type="button" aria-pressed="false" aria-label="開啟音效"></button>
   <button class="skip" id="iskip" type="button">跳過</button>
+  <div class="iprog" aria-hidden="true"><i></i></div>
 </div>
 
 <script>
@@ -544,37 +604,59 @@ function bgmSync(){
     if(actx.state==="running")go();else{var r=actx.resume();if(r&&r.then)r.then(go,function(){BG.starting=false});else BG.starting=false}
   }catch(e){BG.starting=false}
 }
-function sndToggle(){IS.snd=!IS.snd;isave();sndUI();if(IS.snd){if($("intro").hidden)bgmSync();else anchorTone()}else bgmSync()}
+function sndToggle(){IS.snd=!IS.snd;isave();sndUI();if(IS.snd){if($("intro").hidden)bgmSync();else{var _a=window.AudioContext||window.webkitAudioContext;if(_a&&!actx)actx=new _a();if(actx&&actx.state==="suspended")actx.resume();bellTone(659.25,.06)}}else bgmSync()}
 ["pointerdown","keydown","touchend"].forEach(function(ev){document.addEventListener(ev,function(){if(IS.snd&&!BG.on)bgmSync()},{passive:true})});
 document.addEventListener("visibilitychange",bgmSync);
-var introTimer=null;
+var introTimer=null,INT=[];
+function introClear(){clearTimeout(introTimer);INT.forEach(clearTimeout);INT=[]}
 function endIntro(){
   var el=$("intro");if(el.hidden)return;
-  clearTimeout(introTimer);
+  introClear();
   el.classList.add("out");
   el.querySelector(".hl").classList.add("open");el.querySelector(".hr").classList.add("open");
   setTimeout(function(){el.hidden=true;el.className="";bgmSync()},reduceMotion()?60:1000);
 }
 function reduceMotion(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+function bellTone(f,vol){ // 開場的三盞燈與收尾和弦（只有開了聲音、且瀏覽器允許時才會響）
+  try{
+    if(!IS.snd||!actx||actx.state!=="running")return;
+    var t=actx.currentTime+.02;
+    [[1,1],[2,.22],[2.76,.1]].forEach(function(pt){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type="sine";o.frequency.value=f*pt[0];
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime((vol||.08)*pt[1],t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+      o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+1.6);
+    });
+  }catch(e){}
+}
+function buildRing(){
+  var s='<circle cx="100" cy="100" r="95" fill="none" stroke="rgba(159,211,255,.35)" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(159,211,255,.16)"/>',i;
+  for(i=0;i<60;i++){var a=i*6*Math.PI/180,big=i%5===0,r1=big?88:92;
+    s+='<line x1="'+(100+r1*Math.cos(a)).toFixed(1)+'" y1="'+(100+r1*Math.sin(a)).toFixed(1)+'" x2="'+(100+95*Math.cos(a)).toFixed(1)+'" y2="'+(100+95*Math.sin(a)).toFixed(1)+'" stroke="'+(big?"rgba(207,232,255,.75)":"rgba(159,211,255,.35)")+'" stroke-width="'+(big?1.6:1)+'"/>'}
+  return s;
+}
 function playIntro(force){
   var el=$("intro"),first=!IS.seen,y=add(today,-1),run=0,d=y;
   while(count(d)===3){run++;d=add(d,-1)}
-  var say=null,miss=-1,dur=2600;
-  if(first){say=[1,"歡迎來到測繪院，校準員。灰潮在吞世界，你每天校準三處。"];dur=5600}
-  else if(run>0&&run%7===0){say=[11,"備燈給你了。"];dur=3600}
-  else if(count(y)===3){say=[10,"記下了。"];dur=3600}
-  else if(dd(START,y)>=0&&count(y)===0){say=[7,"昨天的缺口還在。"];miss=4;dur=3800}
-  $("iday").textContent="錨曆第 "+(idx+1)+" 日";
+  var say=[1,"今天，校準三處。"],miss=-1;
+  if(first)say=[1,"歡迎來到測繪院，校準員。灰潮在吞世界，你每天校準三處。"];
+  else if(run>0&&run%7===0)say=[11,"備燈給你了。"];
+  else if(count(y)===3)say=[10,"記下了。"];
+  else if(dd(START,y)>=0&&count(y)===0){say=[7,"昨天的缺口還在。"];miss=4}
+  $("iday").textContent="錨曆第 "+(idx+1)+" 日・第 "+Math.ceil((idx+1)/7)+" 週";
   $("igrid").innerHTML=buildGrid(miss);
-  var sd=$("isay");
-  if(say){$("isayimg").src=face(say[0]);$("isaytxt").textContent=say[1];sd.hidden=false;sd.style.setProperty("--sd",first?"1.5s":"1.4s")}else sd.hidden=true;
-  sndUI();bgmStop();
+  if(!$("iring").firstChild)$("iring").innerHTML=buildRing();
+  var sd=$("isay");$("isayimg").src=face(say[0]);$("isaytxt").textContent=say[1];sd.hidden=false;
+  sndUI();bgmStop();introClear();
   el.hidden=false;el.className="";
   el.querySelector(".hl").classList.remove("open");el.querySelector(".hr").classList.remove("open");
   void el.offsetWidth;el.classList.add("go");
-  if(IS.snd)setTimeout(anchorTone,700);
-  if(reduceMotion())dur=Math.min(dur,2200);
-  introTimer=setTimeout(endIntro,dur);
+  var rm=reduceMotion();
+  if(rm)el.classList.add("draw");else INT.push(setTimeout(function(){el.classList.add("draw")},1300));
+  if(!rm)[[3900,659.25],[4400,783.99],[4900,987.77]].forEach(function(n){INT.push(setTimeout(function(){bellTone(n[1])},n[0]))});
+  if(!rm)INT.push(setTimeout(function(){bellTone(523.25,.07);bellTone(783.99,.07)},5500));
+  if(IS.snd&&rm)setTimeout(anchorTone,300);
+  introTimer=setTimeout(endIntro,rm?2600:12000);
   IS.seen=true;IS.last=today;isave();
 }
 $("intro").addEventListener("click",function(e){if(e.target.closest("#isnd"))return;endIntro()});
